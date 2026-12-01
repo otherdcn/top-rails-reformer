@@ -1,6 +1,6 @@
 <h1>Edit User:
   <%= @user.username %></h1>
-
+<!--
 <form action="/users/<%= @user.id %>" method="post" accept-charset="UTF-8">
   <input
     type="hidden"
@@ -8,6 +8,20 @@
     value="<%= form_authenticity_token %>"
   >
   <input type="hidden" name="_method" value="patch">
+
+  <% if @user.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@user.errors.count, "error") %>
+        prohibited this user from being saved:</h2>
+
+      <ul>
+        <% @user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
   <div class="">
     <label for="username">Username:
     </label>
@@ -33,8 +47,21 @@
     >
   </div>
 </form>
+-->
+<%= form_with model: @user do |user_form| %>
+  <% if @user.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@user.errors.count, "error") %>
+        prohibited this user from being saved:</h2>
 
-<% form_with model: @user do |user_form| %>
+      <ul>
+        <% @user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
   <div class="">
     <%= user_form.label :username, "Username" %>
     <%= user_form.text_field :username, placeholder: "What shall we call you?" %>
@@ -45,7 +72,7 @@
   </div>
   <div class="">
     <%= user_form.label :password_digest, "Password" %>
-    <%= user_form.password_field :password_digest %>
+    <%= user_form.password_field :password_digest, value: @user.password_digest %>
   </div>
   <div class="">
     <%= user_form.submit %>

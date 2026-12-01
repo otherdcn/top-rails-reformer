@@ -6,6 +6,20 @@
     name="authenticity_token"
     value="<%= form_authenticity_token %>"
   >
+
+  <% if @user.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@user.errors.count, "error") %>
+        prohibited this user from being saved:</h2>
+
+      <ul>
+        <% @user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
   <div class="">
     <label for="username">Username:
     </label>
@@ -33,6 +47,19 @@
 </form>
 -->
 <%= form_with model: @user do |user_form| %>
+  <% if @user.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@user.errors.count, "error") %>
+        prohibited this user from being saved:</h2>
+
+      <ul>
+        <% @user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
   <div class="">
     <%= user_form.label :username, "Username" %>
     <%= user_form.text_field :username, placeholder: "What shall we call you?" %>
