@@ -1,24 +1,10 @@
-# README
+# Project: Re-former (All about Rails Forms)
+Following the [TOP (The Odin Project)](https://www.theodinproject.com/lessons/ruby-on-rails-forms) course and practicing my HTML & Rails forms.
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Requirements
+- Ruby: 4.0.9
+- Rails: 8.1.4
+- PostgreSQL: latest
 
-Things you may want to cover:
+> Then `bin/setup` :-D
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
