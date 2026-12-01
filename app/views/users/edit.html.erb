@@ -1,6 +1,8 @@
 <h1>Edit User:
   <%= @user.username %></h1>
-<!--
+
+<h2>Using *pure html*</h2>
+
 <form action="/users/<%= @user.id %>" method="post" accept-charset="UTF-8">
   <input
     type="hidden"
@@ -42,12 +44,15 @@
     <input
       type="submit"
       name="commit"
-      value="Create User"
-      data-disable-with="Search"
+      value="Edit User"
+      data-disable-with="Edit User"
     >
   </div>
 </form>
--->
+
+<hr>
+
+<h2>Using *form_with*</h2>
 <%= form_with model: @user do |user_form| %>
   <% if @user.errors.any? %>
     <div id="error_explanation">
